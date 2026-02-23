@@ -1,3 +1,137 @@
-# with-msg-gen
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#6C5CE7">
+  <meta name="description" content="プロフィールからパーソナライズされた初回メッセージを自動生成">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>メッセージ生成</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- API Key Setup Screen -->
+    <div id="setup-screen" class="screen">
+      <div class="setup-container">
+        <div class="logo-area">
+          <div class="logo-icon">✨</div>
+          <h1>メッセージ生成</h1>
+          <p class="subtitle">AIがプロフィールを読み取り<br>パーソナライズされた初回メッセージを作成</p>
+        </div>
+        <div class="glass-card">
+          <label for="api-key-input">Gemini API キー</label>
+          <div class="input-group">
+            <input type="password" id="api-key-input" placeholder="AIza..." autocomplete="off">
+            <button id="toggle-key-visibility" class="icon-btn" aria-label="表示切替">👁</button>
+          </div>
+          <p class="hint">APIキーはこのデバイスのローカルにのみ保存されます</p>
+          <button id="save-key-btn" class="primary-btn">始める</button>
+        </div>
+      </div>
+    </div>
 
-マッチングアプリ with 用メッセージ自動生成PWA
+    <!-- Main Screen -->
+    <div id="main-screen" class="screen hidden">
+      <!-- Header -->
+      <header>
+        <h1>💬 メッセージ生成</h1>
+        <button id="settings-btn" class="icon-btn" aria-label="設定">⚙️</button>
+      </header>
+
+      <!-- Upload Area -->
+      <div id="upload-area" class="glass-card upload-zone">
+        <div id="upload-placeholder">
+          <div class="upload-icon">📷</div>
+          <p>スクリーンショットをタップして選択</p>
+          <p class="hint">または共有機能から送信</p>
+        </div>
+        <img id="preview-image" class="preview hidden" alt="プロフィール画像">
+        <input type="file" id="file-input" accept="image/*" hidden>
+      </div>
+
+      <!-- Message Options -->
+      <div id="options-area" class="glass-card hidden">
+        <div class="option-row">
+          <label>トーン</label>
+          <select id="tone-select">
+            <option value="casual-polite" selected>カジュアル＆丁寧</option>
+            <option value="casual">カジュアル</option>
+            <option value="polite">丁寧</option>
+            <option value="humor">ユーモアあり</option>
+            <option value="intellectual">知的</option>
+          </select>
+        </div>
+        <button id="generate-btn" class="primary-btn">
+          <span class="btn-text">✨ メッセージを生成</span>
+          <span class="btn-loading hidden">
+            <span class="spinner"></span>生成中...
+          </span>
+        </button>
+      </div>
+
+      <!-- Result Area -->
+      <div id="result-area" class="glass-card hidden">
+        <div class="result-header">
+          <h2>生成されたメッセージ</h2>
+          <span id="char-count" class="badge"></span>
+        </div>
+        <div id="message-output" class="message-bubble"></div>
+        <div class="result-actions">
+          <button id="copy-btn" class="primary-btn">
+            <span id="copy-text">📋 コピーする</span>
+          </button>
+          <button id="regenerate-btn" class="secondary-btn">🔄 再生成</button>
+        </div>
+        <div id="copy-toast" class="toast hidden">✅ コピーしました！withに戻って貼り付けてください</div>
+      </div>
+
+      <!-- Profile Info (collapsible) -->
+      <div id="profile-area" class="glass-card hidden">
+        <button id="toggle-profile" class="collapsible-header">
+          <span>📋 読み取ったプロフィール情報</span>
+          <span class="chevron">▼</span>
+        </button>
+        <div id="profile-content" class="collapsible-content hidden">
+          <pre id="profile-data"></pre>
+        </div>
+      </div>
+
+      <!-- Settings Modal -->
+      <div id="settings-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content glass-card">
+          <h2>設定</h2>
+          <div class="setting-item">
+            <label for="settings-api-key">APIキー</label>
+            <div class="input-group">
+              <input type="password" id="settings-api-key" placeholder="AIza...">
+              <button id="settings-toggle-key" class="icon-btn">👁</button>
+            </div>
+          </div>
+          <div class="setting-item">
+            <label for="msg-length">メッセージ文字数</label>
+            <div class="range-group">
+              <input type="range" id="msg-length" min="50" max="200" value="100" step="10">
+              <span id="msg-length-value">100文字</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="settings-save-btn" class="primary-btn">保存</button>
+            <button id="settings-cancel-btn" class="secondary-btn">キャンセル</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "メッセージ生成",
+  "short_name": "メッセージ",
+  "description": "プロフィールからパーソナライズされた初回メッセージを自動生成",
+  "start_url": "./index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0f0a1a",
+  "theme_color": "#6C5CE7",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "share_target": {
+    "action": "./share.html",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "image",
+          "accept": [
+            "image/png",
+            "image/jpeg",
+            "image/webp",
+            "image/*"
+          ]
+        }
+      ]
+    }
+  }
+}
